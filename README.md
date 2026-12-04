@@ -44,15 +44,13 @@ portswigger-web-security-academy/
 Each writeup will document:
 
 - Lab Objective
-- Vulnerability Description
-- Testing Methodology
 - Steps to Reproduce
 - Exploitation Process
 - Evidence & Screenshots
+- CVSS Score
 - Impact
 - Remediation
-- Key Takeaways
-
+  
 ## Learning Platform
 
 [PortSwigger Web Security Academy](https://portswigger.net/web-security)
