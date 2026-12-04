@@ -13,19 +13,7 @@
 
 The goal of this lab is to find the debug page and obtain the `SECRET_KEY` environment variable exposed by the application.
 
-## 3. Vulnerability Description
-
-Information Disclosure happens when a website exposes information that should not be available to users.
-
-In this lab, the application contains a debug page that displays internal information, including sensitive environment variables.
-
-## 4. Testing Methodology
-
-The website was checked for publicly accessible files and directories.
-
-The testing started by checking the `robots.txt` file. After that, a directory was found that contained a PHP information page. The page was inspected to find the required environment variable.
-
-## 5. Steps to Reproduce
+## 3. Steps to Reproduce
 
 1. Open the lab from PortSwigger Web Security Academy and access the lab website.
 2. First, try to access the `robots.txt` file by adding `/robots.txt` to the website URL.
@@ -37,7 +25,7 @@ The testing started by checking the `robots.txt` file. After that, a directory w
 8. Find the value of the environment variable displayed in the page.
 9. Copy the value and submit it in the lab to complete the challenge.
 
-## 6. Exploitation Process
+## 4. Exploitation Process
 
 The `/robots.txt` path did not reveal any useful information.
 
@@ -53,7 +41,7 @@ By searching for `SECRET_KEY`, the following environment variable was found:
 
 The value was submitted to the lab, and the lab was successfully solved.
 
-## 7. Evidence & Screenshots
+## 5. Evidence & Screenshots
 
 The following screenshots will show the main testing steps and the information found.
 
@@ -81,13 +69,19 @@ Shows the exposed `SECRET_KEY` environment variable.
 
 ![SECRET_KEY](./screenshots/04-secret-key.png)
 
-## 8. Impact
+## 6. CVSS Score
+
+5.3 – Medium (Estimated)
+
+Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+
+## 7. Impact
 
 Exposing a debug page can reveal sensitive information about the application and its environment.
 
 In this lab, the page exposed the `SECRET_KEY` environment variable. If such information is accessible to unauthorized users in a real application, it may create serious security risks depending on how the secret is used.
 
-## 9. Remediation
+## 8. Remediation
 
 To prevent this type of information disclosure:
 
@@ -96,14 +90,6 @@ To prevent this type of information disclosure:
 - Restrict access to internal files and directories.
 - Avoid displaying sensitive environment variables.
 - Review the server configuration before deploying the application.
-
-## 10. Key Takeaways
-
-- Learned how to check common website paths during security testing.
-- Understood how directory listings can reveal hidden files.
-- Found a PHP information page inside the `/cgi-bin/` directory.
-- Learned how to search for environment variables using the browser.
-- Identified the exposed `SECRET_KEY` and used it to solve the lab.
 
 ## References
 
