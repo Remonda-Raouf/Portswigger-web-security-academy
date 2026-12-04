@@ -13,21 +13,7 @@
 
 The goal of this lab is to exploit a SQL Injection vulnerability in the login function to access the application as the `administrator` user without knowing the password.
 
-## 3. Vulnerability Description
-
-SQL Injection happens when an application includes user input directly in an SQL query without properly handling it.
-
-In this lab, the login function is vulnerable because the username parameter can be modified to change the logic of the authentication query.
-
-This allows an attacker to bypass the password verification and log in as the administrator.
-
-## 4. Testing Methodology
-
-The login functionality was tested to identify whether user input could interfere with the authentication SQL query.
-
-Burp Suite was used to intercept the login request, modify the username parameter, and observe the server response to determine whether authentication could be bypassed.
-
-## 5. Steps to Reproduce
+## 3. Steps to Reproduce
 
 1. Open the lab from PortSwigger Web Security Academy and access the lab website.
 2. Navigate to the login page.
@@ -46,7 +32,7 @@ Burp Suite was used to intercept the login request, modify the username paramete
 10. Click **Send** to submit the modified request.
 11. Observe the response and verify that the application logs in as the administrator.
 
-## 6. Exploitation Process
+## 4. Exploitation Process
 
 The original SQL query used by the application is:
 
@@ -73,7 +59,7 @@ As a result, the database checks only the username and ignores the password cond
 
 The application authenticates the user as `administrator`, and the lab is successfully solved.
 
-## 7. Evidence & Screenshots
+## 5. Evidence & Screenshots
 
 The following screenshots will show the modified login request and the successful administrator login.
 
@@ -95,13 +81,19 @@ Shows the application after successfully logging in as the administrator.
 
 ![Administrator Login](./screenshots/03-administrator-login.png)
 
-## 8. Impact
+## 6. CVSS Score
+
+9.1 – Critical (Estimated)
+
+Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+
+## 7. Impact
 
 A SQL Injection vulnerability in the login function can allow attackers to bypass authentication without knowing valid credentials.
 
 In this lab, the vulnerability allowed access to the administrator account by modifying the SQL query and removing the password verification condition.
 
-## 9. Remediation
+## 8. Remediation
 
 To prevent this type of SQL Injection:
 
@@ -110,14 +102,6 @@ To prevent this type of SQL Injection:
 - Apply proper input handling in authentication functions.
 - Store passwords securely using strong password hashing.
 - Handle authentication queries securely.
-
-## 10. Key Takeaways
-
-- Learned how SQL Injection can affect login functionality.
-- Understood how user input can modify authentication queries.
-- Used a single quote to close the original username string.
-- Learned how `--` comments can remove the password condition.
-- Understood how SQL Injection can lead to authentication bypass.
 
 ## References
 
