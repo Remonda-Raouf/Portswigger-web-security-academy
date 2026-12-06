@@ -19,9 +19,9 @@ The goal of this lab is to find out which web framework is used by the applicati
 2. Once the lab website opens, navigate to a product page.
 3. Open Burp Suite and go to Proxy -> HTTP history.
 4. Find the request:
-   `GET /product?productId=19`
+   `GET /product?productId=15`
 5. Right-click the request and select **Send to Repeater**.
-6. In Repeater, change the product ID from `19` to `abc`.
+6. In Repeater, change the product ID from `15` to `abc`.
 7. Click **Send** to submit the modified request.
 8. Check the response for detailed error information.
 
@@ -47,19 +47,21 @@ The following screenshots show the main steps and the result of the test.
 
 The original product request captured in Burp Suite.
 
-![Original Request](./screenshots/01-original-request.png)
+![Original Request](./screenshots/1-original-request.png)
 
 ### Screenshot 2: Modified Request
 
-The product ID was changed from `19` to `abc` in Burp Repeater.
+The product ID was changed from `15` to `abc` in Burp Repeater.
 
-![Modified Request](./screenshots/02-modified-request.png)
+![Modified Request](./screenshots/2-modified-request.png)
 
 ### Screenshot 3: Error Response
 
 The server returned a detailed error message that revealed the framework version.
 
-![Error Response](./screenshots/03-error-response.png)
+![Error Response](./screenshots/3.1-error-response.png)
+![Error Response](./screenshots/3.2-error-response.png)
+
 
  ## 6. CVSS Score
  
