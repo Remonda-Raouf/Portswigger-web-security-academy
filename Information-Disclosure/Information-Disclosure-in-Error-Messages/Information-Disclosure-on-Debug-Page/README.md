@@ -49,13 +49,13 @@ The following screenshots will show the main testing steps and the information f
 
 Shows that accessing `/robots.txt` returned a Not Found response.
 
-![Robots.txt Response](./screenshots/01-robots-not-found.png)
+![Robots.txt Response](./screenshots/1-robots-not-found.png)
 
 ### 2. CGI-BIN Directory Listing
 
 Shows the `/cgi-bin/` directory listing and the discovered `phpinfo.php` file.
 
-![CGI-BIN Directory](./screenshots/02-cgi-bin-directory.png)
+![CGI-BIN Directory](./screenshots/2-cgi-bin-directory.png)
 
 ### 3. PHP Information Page
 
@@ -67,7 +67,7 @@ Shows the PHP information page opened in the browser.
 
 Shows the exposed `SECRET_KEY` environment variable.
 
-![SECRET_KEY](./screenshots/04-secret-key.png)
+![SECRET_KEY](./screenshots/4-secret-key.png)
 
 ## 6. CVSS Score
 
