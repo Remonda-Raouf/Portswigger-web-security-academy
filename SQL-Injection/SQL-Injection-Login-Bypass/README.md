@@ -73,7 +73,7 @@ Shows the login request containing the username and password parameters.
 
 Shows the username parameter after adding the SQL Injection payload.
 
-![Modified Login Request](./screenshots/02-modified-login-request.png)
+![Modified Login Request](./screenshots/login-request-edited.png)
 
 ### 3. Administrator Login
 
